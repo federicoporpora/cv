@@ -1,0 +1,198 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+
+% fixed width
+\usepackage[scale=0.85,lf]{FiraMono}
+
+% light-grey
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{.08}
+
+\DeclareRobustCommand{\ebseries}{\fontseries{eb}\selectfont}
+\DeclareTextFontCommand{\texteb}{\ebseries}
+
+% custom underline
+\usepackage{contour}
+\usepackage[normalem]{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\myuline}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+
+% custom font: helvetica-style
+\usepackage{tgheros}
+\renewcommand*\familydefault{\sfdefault} 
+\usepackage[T1]{fontenc}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{0in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.48in}
+\addtolength{\textheight}{1.20in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% sans serif sections - reduced spacing
+\titleformat {\section}{
+    \bfseries \vspace{-4pt} \raggedright \large % header section
+}{}{0em}{}[\color{light-grey} {\titlerule[1.5pt]} \vspace{1pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & {\color{dark-grey}\small #2}\vspace{0pt}\\ % top row of resume entry
+      \textit{#3} & {\color{dark-grey} \small #4}\\ % second row of resume entry
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-4pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & {\color{dark-grey}} \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-4pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0.8pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+
+\color{text-grey}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Federico Porpora} \\ \vspace{1pt}
+    \small\textit{Computer Engineering student $\cdot$ backend, automation and security} \\ \vspace{2pt}
+    \small 
+    \faPhone* +39 380 778 4837 \hspace{1pt} $|$
+    \hspace{1pt} \faEnvelope \hspace{2pt} porporafederico@gmail.com \\ \vspace{1pt}
+    \faLinkedin \hspace{2pt} \href{https://linkedin.com/in/federicoporpora}{\myuline{linkedin.com/in/federicoporpora}} \hspace{1pt} $|$
+    \faGithub \hspace{2pt} \href{https://github.com/federicoporpora}{\myuline{github.com/federicoporpora}} \hspace{1pt} $|$
+    \faGlobe \hspace{2pt} \href{https://federicoporpora.com}{\myuline{federicoporpora.com}} \\ \vspace{-4pt}
+\end{center}
+
+%-----------PROFILE-----------
+\section{PROFILE}
+\small{M.Sc. Computer Engineering student with hands-on experience in backend services, event-driven automation and local AI pipelines. During a curricular internship at Cyberloop I built and tested an alert-triage pipeline that connects Wazuh to a local language model and prepares containment requests.}
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {M.Sc. in Computer Engineering, University of Bologna}{Sept. 2026 -- Present}
+      {Computer Architecture, Concurrent and Parallel Systems, Accelerated Computing}{Bologna, Italy}
+    \vspace{12pt}
+    \resumeSubheading
+      {B.Sc. in Computer Engineering, University of Bologna}{Sept. 2023 -- Dec. 2026}
+      {Operating Systems, Computer Networks, Software Engineering, Cybersecurity, Algorithms}{Bologna, Italy}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{EXPERIENCE}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Cyberloop}{Apr. 2026 -- Sept. 2026}
+      {Cyber Security \& DevOps Intern, curricular and part-time}{Cesena, Italy}
+      \resumeItemListStart
+        \resumeItem{Built an on-premise alert-triage pipeline that connects Wazuh and Sysmon events to DFIR IRIS through ElastAlert2 filters and Trigger.dev tasks in Python and TypeScript, with Docker Compose for the lab environment.}
+        \resumeItem{Wrote eight custom Wazuh rules mapped to MITRE ATT\&CK and Ansible playbooks that deploy per-client forwarding filters; tested automated host isolation through the Windows Filtering Platform in four controlled lab scenarios.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {AGESCI Arezzo 2}{Sept. 2024 -- Present}
+      {Assistant Scout Leader}{Arezzo, Italy}
+      \resumeItemListStart
+        \resumeItem{Plan outdoor activities and coordinate a team of volunteer leaders, managing logistics, budgeting and educational programmes.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Circolo Arcobaleno -- AIPD Arezzo}{Jan. 2023 -- May 2023}
+      {Volunteer Facilitator}{Arezzo, Italy}
+      \resumeItemListStart
+        \resumeItem{Organized recreational and educational activities for people with Down syndrome.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{PROJECTS}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Automated Alert Triage and Incident Response (B.Sc. thesis)} $|$ \emph{Python, TypeScript, Wazuh, ChromaDB, Ollama, Docker}}{}
+      \resumeItemListStart
+        \resumeItem{Extended the internship pipeline with a local RAG module: incident summaries embedded with \texttt{nomic-embed-text} in ChromaDB enrich Qwen 2.5 3B prompts, alongside Cyber Threat Intelligence reports.}
+        \resumeItem{Designed a four-condition evaluation on 27 enterprise alerts with independent references; adding retrieved precedents to CTI reports raised adequate response actions from 3 to 19 out of 30 on the ten alerts with usable reports.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{StudyLink -- Study Group Platform (Team Project)} $|$ \emph{C\#, ASP.NET Core, EF Core, PostgreSQL, React}}{}
+      \resumeItemListStart
+        \resumeItem{Led requirements and architecture and built the prototype: JWT authentication, REST APIs, PostgreSQL persistence via EF Core, SignalR updates and a React frontend. Source: \url{https://github.com/federicoporpora/StudyLink}}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Intervals.icu Endurance Coaching Engine} $|$ \emph{Python, REST APIs, Agentic Automation}}{}
+      \resumeItemListStart
+        \resumeItem{Built an agent-driven coaching tool that synchronizes physiological metrics and workout logs through the Intervals.icu REST API to automate training analysis and planning. Source: \url{https://github.com/federicoporpora/intervals-icu-coach}}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{GPX Data Recalibration Bot} $|$ \emph{Python, TCX, Telegram Bot API}}{}
+      \resumeItemListStart
+        \resumeItem{Developed a time-series pipeline and Telegram bot that merges external heart-rate streams into GPS tracks and recalibrates distance for Strava-ready TCX exports. Source: \url{https://github.com/federicoporpora/gpx-telegram-bot}}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{CERTIFICATIONS}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{C1 Advanced (CAE)} -- Cambridge Assessment English}{May 2022}
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{SKILLS}
+ \begin{itemize}[leftmargin=0in, label={}, itemsep=0.4pt]
+    \small{\item{
+     \textbf{Languages}: Python, C, C\#, TypeScript, JavaScript, Java, SQL\vspace{1pt} \\
+     \textbf{Backend, Data \& AI}: ASP.NET Core, EF Core, REST APIs, PostgreSQL, Redis, OpenSearch, React, ChromaDB, Ollama, RAG\vspace{1pt} \\
+     \textbf{Systems \& DevOps}: Linux/Unix, Docker Compose, Ansible, Git, Wazuh, Sysmon, DFIR IRIS, CUDA, Assembly/RISC-V\vspace{1pt} \\
+     \textbf{Spoken Languages}: Italian (Native), English (C1 Advanced)
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}
