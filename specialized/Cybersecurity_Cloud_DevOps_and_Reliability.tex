@@ -1,0 +1,181 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+
+% fixed width
+\usepackage[scale=0.85,lf]{FiraMono}
+
+% light-grey
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{.08}
+
+\DeclareRobustCommand{\ebseries}{\fontseries{eb}\selectfont}
+\DeclareTextFontCommand{\texteb}{\ebseries}
+
+% custom underline
+\usepackage{contour}
+\usepackage[normalem]{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\myuline}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+
+% custom font: helvetica-style
+\usepackage{tgheros}
+\renewcommand*\familydefault{\sfdefault} 
+\usepackage[T1]{fontenc}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{0in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.48in}
+\addtolength{\textheight}{1.20in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% sans serif sections - reduced spacing
+\titleformat {\section}{
+    \bfseries \vspace{-4pt} \raggedright \large % header section
+}{}{0em}{}[\color{light-grey} {\titlerule[1.5pt]} \vspace{1pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & {\color{dark-grey}\small #2}\vspace{0pt}\\ % top row of resume entry
+      \textit{#3} & {\color{dark-grey} \small #4}\\ % second row of resume entry
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-4pt}\item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & {\color{dark-grey}} \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-4pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0.8pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+
+\color{text-grey}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Federico Porpora} \\ \vspace{1pt}
+    \small 
+    \faPhone* +39 380 778 4837 \hspace{1pt} $|$
+    \hspace{1pt} \faEnvelope \hspace{2pt} porporafederico@gmail.com \\ \vspace{1pt}
+    \faLinkedin \hspace{2pt} \href{https://linkedin.com/in/federicoporpora}{\myuline{linkedin.com/in/federicoporpora}} \hspace{1pt} $|$
+    \faGithub \hspace{2pt} \href{https://github.com/federicoporpora}{\myuline{github.com/federicoporpora}} \hspace{1pt} $|$
+    \faGlobe \hspace{2pt} \href{https://federicoporpora.github.io}{\myuline{federicoporpora.github.io}} \\ \vspace{-4pt}
+\end{center}
+
+%-----------PROFILE-----------
+\section{PROFILE}
+\small{M.Sc. Computer Engineering student with hands-on Blue Team, DevSecOps, and Linux infrastructure experience. Skilled in SIEM/SOAR pipelines, automated incident containment, containerized deployments, and network hardening.}
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Alma Mater Studiorum -- University of Bologna}{Sept. 2023 -- Present}
+      {M.Sc. student in Computer Engineering; B.Sc. in Computer Engineering, Dec. 3, 2026}{Bologna, Italy}
+      \resumeItemListStart
+        \resumeItem{\textbf{Selected coursework}: Cybersecurity, Operating Systems (Unix), Computer Networks, Software Engineering, Computer Architecture, Concurrent and Parallel Systems (M.Sc., in progress).}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{EXPERIENCE}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Cyberloop}{Apr. 2026 -- Sept. 2026}
+      {Cyber Security \& DevOps Intern}{Cesena, Italy}
+      \resumeItemListStart
+        \resumeItem{Architected and deployed an on-premise Blue Team detection and response stack across Sysmon, Wazuh, OpenSearch, ElastAlert 2, and DFIR IRIS using Docker Compose and Ansible playbooks.}
+        \resumeItem{Authored eight custom Wazuh detection rules mapped to MITRE ATT\&CK and engineered automated host network containment via Wazuh Active Response and Windows Filtering Platform (WFP).}
+        \resumeItem{Validated end-to-end alert triage and endpoint isolation across 27 realistic security events and four controlled attack scenarios.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {AGESCI Arezzo 2}{Sept. 2024 -- Present}
+      {Scout Leader}{Arezzo, Italy}
+      \resumeItemListStart
+        \resumeItem{Plan activities and coordinate a team of volunteers, managing logistics and educational programs.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Circolo Arcobaleno -- AIPD Arezzo}{Jan. 2023 -- May 2023}
+      {Volunteer Facilitator}{Arezzo, Italy}
+      \resumeItemListStart
+        \resumeItem{Organized recreational and educational activities for people with Down syndrome.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{PROJECTS}
+\resumeSubHeadingListStart
+    \resumeProjectHeading{\textbf{Autonomous Cyber-Response Framework} $|$ \emph{Wazuh, Sysmon, Python, TypeScript, Ollama, ChromaDB}}{}
+      \resumeItemListStart
+        \resumeItem{Built an air-gapped, GDPR-compliant SOAR pipeline combining event-driven orchestration (Trigger.dev) with local Qwen 2.5 3B inference to automate alert triage without external telemetry leakage.}
+        \resumeItem{Extended the framework for my B.Sc. thesis with ChromaDB vector retrieval (\texttt{nomic-embed-text}) over historical incidents, improving context accuracy during automated containment decisions.}
+      \resumeItemListEnd
+    \resumeProjectHeading{\textbf{Self-Hosted Hardened Linux Infrastructure} $|$ \emph{Debian, Docker, Tailscale, UFW, Pi-hole}}{}
+      \resumeItemListStart
+        \resumeItem{Provisioned and hardened a 24/7 headless Debian server with strict UFW firewall policies, DNS-level sinkholing (Pi-hole), encrypted mesh VPN routing (Tailscale Exit Node), and automated peer-to-peer encrypted backups.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{CERTIFICATIONS}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading{\textbf{C1 Advanced (CAE)} -- Cambridge Assessment English}{May 2022}
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{SKILLS}
+ \begin{itemize}[leftmargin=0in, label={}, itemsep=0.4pt]
+    \small{\item{\textbf{Security Operations}: Wazuh, Sysmon, DFIR IRIS, ElastAlert 2, OpenSearch, MITRE ATT\&CK, SIEM/SOAR\vspace{1pt}\\
+     \textbf{Infrastructure, Network \& IaC}: Linux/Unix hardening, Docker Compose, Ansible, Trigger.dev, UFW, Windows Filtering Platform (WFP), Tailscale/VPN, DNS\vspace{1pt}\\
+     \textbf{Scripting \& Local AI}: Python, TypeScript, Bash, Ollama, Qwen 2.5, ChromaDB (RAG)\vspace{1pt}\\
+     \textbf{Spoken Languages}: Italian (Native), English (C1 Advanced), Spanish (A2)}}
+ \end{itemize}
+%-------------------------------------------
+\end{document}
